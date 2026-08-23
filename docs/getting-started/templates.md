@@ -1,95 +1,122 @@
 ---
-layout: xanthan
-title: Choose a Template
+layout: default
+title: Choose a Starter Site
 date: 2026-02-14
+summary: "Four starter sites, one per shape of project: a portfolio, a collection of writing, a collection of objects, or a single continuous narrative."
 ---
-
-<style>
-.template-buttons {
-  display: flex;
-  gap: var(--spacing-xs);
-  margin-top: var(--spacing-md);
-}
-
-.template-btn {
-  padding: var(--spacing-xs) var(--spacing-md);
-  font-size: 0.9rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-medium);
-  background: var(--bg-card);
-  color: var(--text-body);
-  text-decoration: none;
-  cursor: pointer;
-  text-align: center;
-}
-
-.template-btn:hover {
-  background: var(--accent-border-weak);
-  border-color: var(--accent-border);
-}
-
-.template-btn.primary {
-  background: var(--accent-primary);
-  color: var(--white);
-  border-color: var(--accent-primary);
-}
-
-.template-btn.primary:hover {
-  background: var(--interactive-hover);
-  border-color: var(--interactive-hover);
-}
-</style>
 
 {% include nav/scrollspy-toc.html %}
 
-# Choose a Template
+# Choose a Starter Site
 
-Xanthan offers four starting points, each designed for a different kind of project. Pick the one closest to what you're building---you can always add features later.
+{: .lede}
+Xanthan offers four starter sites, each a different shape of project: one person's work, a collection of writing, a collection of objects, or a single continuous narrative. Pick the closest one---you can always add features later.
 
-Browse the options below, then click "Use this template" to jump into the setup process with the right instructions already loaded.
+Browse the options below. See a live example, explore the clean starter site, then start with the one closest to your project. GitHub calls the final step "Use this template," which is the green button you will click there.
 
 ---
 
 ## Portfolio
 
-{% include images/figure.html image-path="/assets/images/portfolio-screenshot.png" class="right" width="45%" alt-text="Portfolio template screenshot" caption="" %}
-
+{% capture portfolio_text %}
 A personal or professional site for presenting your work, interests, and credentials. Comes with an about page, a CV, and sample project pages---the kind of structure that helps you own your professional identity rather than renting it from LinkedIn. This is the most common starting point for individual projects: a handful of pages with a clear top navigation bar connecting them.
 
 <div class="template-buttons">
-  <a class="template-btn primary" href="/docs/getting-started/?template=portfolio">Use this template</a>
-  <a class="template-btn" href="https://xanthan-web.github.io/portfolio-template" target="_blank">View demo</a>
+  <div class="template-btn-row">
+    <a class="template-btn" href="https://xanthan-web.github.io/alexandra-ruiz/" target="_blank">Live example</a>
+    <a class="template-btn" href="https://xanthan-web.github.io/portfolio-template" target="_blank">View starter site</a>
+  </div>
+  <a class="template-btn primary" href="./?template=portfolio">Start with this one →</a>
 </div>
+{% endcapture %}
+
+{% include images/figure-wrap.html
+  image-path="/assets/images/gallery/portfolio-screenshot.png"
+  image-position="right"
+  image-width="45%"
+  alt-text="Portfolio starter site screenshot"
+  text=portfolio_text
+%}
 
 ---
 
-## Class Project
+## Essay Collection
 
-{% include images/figure.html image-path="/assets/images/class-project-screenshot.png" class="right" width="45%" alt-text="Class Project template screenshot" caption="" %}
-
-This template shows how you might organize many individual scrollstories or pages of any kind that belong together as a collection. Card-based directory pages organize contributions automatically, so the site grows as people add to it. The instructor sets up the structure; students follow clear directions to fill it in.
+{% capture class_project_text %}
+A site that gathers writing by many people around a shared theme: student essays, oral histories, reflections, a workshop archive. Card-based directory pages organize contributions automatically, so the site grows as people add to it. One person sets up the structure and contributors fill it in, which makes this the usual choice for course sites. Because the pages are plain text files, students can learn from each other's work and the project remains editable long after the contributors have moved on.
 
 <div class="template-buttons">
-  <a class="template-btn primary" href="/docs/getting-started/?template=class-project">Use this template</a>
-  <a class="template-btn" href="https://xanthan-web.github.io/class-project-template" target="_blank">View demo</a>
+  <div class="template-btn-row">
+    <a class="template-btn" href="https://amaranth.unm.edu/campus-history/" target="_blank">Live example</a>
+    <a class="template-btn" href="https://xanthan-web.github.io/class-project-template" target="_blank">View starter site</a>
+  </div>
+  <a class="template-btn primary" href="./?template=class-project">Start with this one →</a>
 </div>
+{% endcapture %}
+
+{% include images/figure-wrap.html
+  image-path="/assets/images/gallery/class-project-screenshot.png"
+  image-position="right"
+  image-width="45%"
+  alt-text="Essay Collection starter site screenshot"
+  text=class_project_text
+%}
 
 ---
 
-## ScrollStory
+## Object Collection {#object-collection}
 
-{% include images/figure.html image-path="/assets/images/forest-scroll.gif" class="right" width="45%" alt-text="ScrollStory template example" caption="" %}
+{% capture object_collection_text %}
+The same collaborative shape, but built around things rather than prose: artefacts, sites, specimens, images, places. Each object gets its own folder and page carrying what you actually catalogue---an image, a date, a medium, coordinates, tags---written once and read everywhere: an image-first grid assembles the directory, a gallery hangs the same objects at their own proportions, and adding `geo` coordinates puts them on a map without a second list to maintain. An essays folder holds the arguments that run *through* several objects rather than describing one, each essay naming what it draws on so the objects' pictures and links assemble themselves.
 
-Sometimes a whole website is overkill, and what you really want to make is a single immersive narrative. The scrollstory template gives you a main scrollstory page (of course you can always add more), where background images shift as you scroll, text panels slide in from the side, and the reading experience becomes part of the argument. If you've used ESRI StoryMaps this will seem very familiar, but it's driven with simple text files that are super quick to edit. 
+Choose this over Essay Collection when the object *is* the entry and the writing supports it. A digital exhibit, a material-culture course, a site survey, a collection catalogue.
 
 <div class="template-buttons">
-  <a class="template-btn primary" href="/docs/getting-started/?template=scrollstory">Use this template</a>
-  <a class="template-btn" href="https://xanthan-web.github.io/scrollstory-template" target="_blank">View demo</a>
+  <div class="template-btn-row">
+    <a class="template-btn" href="https://amaranth.unm.edu/silk-road/" target="_blank">Live example</a>
+    <a class="template-btn" href="https://xanthan-web.github.io/object-collection-template" target="_blank">View starter site</a>
+  </div>
+  <a class="template-btn primary" href="./?template=object-collection">Start with this one →</a>
 </div>
+{% endcapture %}
+
+{% include images/figure-wrap.html
+  image-path="/assets/images/gallery/silk-road.jpg"
+  image-position="right"
+  image-width="45%"
+  alt-text="Material Objects of the Silk Road, a finished site of this shape"
+  text=object_collection_text
+%}
+
+---
+
+## Single Story
+
+{% capture scrollstory_text %}
+If you've used StoryMaps, the shape will feel familiar: text, images, maps, and media unfolding as the reader scrolls. This starter site puts that form at the center: the whole site is one narrative, ready to edit and extend.
+
+Every Xanthan site can publish ScrollStories---it is a feature, not a format you have to commit to. Choose this starting point only when the narrative *is* the site, rather than one page inside a portfolio or a collection. The work still happens in plain text files, so you can revise by hand or ask AI to help build sections without giving up editorial control.
+
+<div class="template-buttons">
+  <div class="template-btn-row">
+    <a class="template-btn" href="https://amaranth.unm.edu/studio/name-origins/" target="_blank">Live example</a>
+    <a class="template-btn" href="https://xanthan-web.github.io/scrollstory-template" target="_blank">View starter site</a>
+  </div>
+  <a class="template-btn primary" href="./?template=scrollstory">Start with this one →</a>
+</div>
+{% endcapture %}
+
+{% include images/figure-wrap.html
+  image-path="/assets/images/gallery/forest-scroll.gif"
+  image-position="right"
+  image-width="45%"
+  alt-text="Single Story starter site example"
+  text=scrollstory_text
+%}
 
 ---
 
 
 ## Not sure?
 
-**Don't worry!** The difference between the templates is usually a few files. All the component functionality comes with each template. You can easily add or delete files from whatever template you start with. That flexibility is the whole point of Xanthan!
+The difference between them is usually a few files and some starting examples. Every one ships the full set of components, including ScrollStories. Pick the closest shape, then add or remove pages as your project clarifies.

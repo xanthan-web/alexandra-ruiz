@@ -1,15 +1,15 @@
 ---
 title: Peekaboo Images
-layout: xanthan
+layout: default
 date: 2026-02-27
+summary: An image that stays fixed while the page scrolls down to reveal it — a cinematic pause between sections.
 ---
 
 {% include nav/scrollspy-toc.html %}
 
 # Peekaboo Images
 
-## How it works
-
+{: .lede}
 A peekaboo image stays fixed in place while the page scrolls down to reveal it—the opposite of a jumbotron, which moves with the page. As the reader scrolls, the content above slides away and the image comes into view; once fully visible, the page continues scrolling normally with content passing over it.
 
 This is a ScrollStory technique at heart. It works in any page layout, but it's most effective in longer narrative pages where you want a cinematic visual pause between sections.
@@ -80,4 +80,4 @@ You can add a text box that scrolls up over the image after it's revealed. Use `
 | Text overlay | Gradient fade | Scrolling box |
 | Include | `images/jumbotron.html` | `scrollybox/bg.html` |
 
-For more scrolling narrative techniques, see the [ScrollStories overview](/docs/scrollstories).
+For more scrolling narrative techniques, see the [ScrollStories overview](.).

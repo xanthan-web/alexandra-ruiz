@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-layout: xanthan
+layout: default
 date: 2026-02-16
 ---
 
@@ -133,7 +133,7 @@ Every page needs front matter at the very top of the file---three dashes, a few 
 ```yaml
 ---
 title: My Page
-layout: xanthan
+layout: default
 date: 2024-12-02
 ---
 
@@ -177,7 +177,7 @@ date: 2024-12-02
 
 If that doesn't help:
 
-- **Check the file location** --- CSS files should be in `assets/css/` and linked in `_includes/page-header.html`
+- **Check the file location** --- CSS files should be in `assets/css/` and linked in `_includes/html/html-head.html`
 - **Check for CSS syntax errors** --- a missing semicolon or unclosed bracket can cause everything after it to be ignored. Your AI assistant can spot these instantly if you paste the file contents
 
 ---
@@ -202,6 +202,6 @@ The AI can cross-reference your code against the component's expected parameters
 
 If you've tried the fixes above and checked with your AI assistant:
 
-- **Compare your code** to working examples in the [Component Library](/docs/reference/component-library)
+- **Compare your code** to working examples in the [Component Library](component-library)
 - **Try removing recent changes** --- if it worked before, the most recent edit is probably the culprit
 - **[Open an issue](https://github.com/xanthan-web/xanthan/issues)** on GitHub with a description of the problem, what you've tried, and any error messages
