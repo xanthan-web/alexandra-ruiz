@@ -1,21 +1,29 @@
-settings:
-  links_font_weight: normal
+# The profile shown at the top of the homepage by layout/profile-intro.html.
+# The nav-profile sidebar layout reads this same file, so both stay in step.
 
 image_url: /assets/images/profile/headshot_ruiz.png
-alt_text: "Sample profile photo"
+alt_text: "Alexandra Ruiz"
 name: Alexandra Ruiz
-description: A digital humanist and scholar exploring innovative approaches to digital research and public engagement. Passionate about open-source tools and collaborative scholarship.
+role: History PhD Candidate, University of New Mexico
+description: |
+  Digital humanist exploring public history and community engagement. I create
+  virtual museums, 3D reconstructions, and interactive projects to make the U.S.
+  Southwest's past more accessible and inclusive.
+  <br><small>*Portrait by Ottowagraphics.*</small>
 
 links:
-  - title: Personal Website
-    url: https://example.com
-    icon: fas fa-globe
+  - title: UNM Profile
+    url: https://history.unm.edu/
+    icon: fas fa-university
+  - title: ORCID
+    url: https://orcid.org/
+    icon: fab fa-orcid
   - title: GitHub
-    url: https://github.com
+    url: https://github.com/xanthan-web
     icon: fab fa-github
-  - title: Twitter
-    url: https://twitter.com
-    icon: fab fa-twitter
-  - title: Email
-    url: mailto:contact@example.com
-    icon: fas fa-envelope
+  - title: Bluesky
+    url: https://bsky.app/
+    icon: fas fa-cloud
+
+settings:
+  links_font_weight: normal   # font weight for the links, if you use the sidebar layout

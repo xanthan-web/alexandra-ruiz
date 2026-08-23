@@ -4,6 +4,8 @@
   {% include html/html-head.html %}
 
   <body>
+
+    {% include nav/skip-link.html %}
     
     <div class="page-wrap">
       
@@ -13,7 +15,7 @@
 
     {% if page.header-image %}
 
-      {% include layout/header-image.html
+      {% include layout/page-header.html
         image-path  = page.header-image
         title       = page.header-title
         subtitle    = page.header-subtitle
@@ -25,6 +27,7 @@
         bg-opacity  = page.header-opacity
         zoom        = page.header-zoom
         height      = page.header-height
+        caption     = page.header-caption
       %}
 
     {% endif %}
@@ -35,17 +38,20 @@
 
     
 
+    <main id="main">
     <div class="container">
       {{ content }}
     </div> <!-- /container -->
+    </main>
 
-    {% include nav/nav-footer.html %}
 
     {% include layout/footer.html %}
 
+    {% include nav/search.html %}
+
     </div> <!-- /page-wrap -->
 
-    {% if jekyll.environment == 'production' and site.analytics_id %}{% include google_analytics.html %}{% endif %}
+    {% include google_analytics.html %}
 
     {% include html/html-js.html %}
 

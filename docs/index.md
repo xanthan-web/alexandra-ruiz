@@ -1,52 +1,63 @@
 ---
 title: Documentation
-layout: base
-date: 2026-01-04
-summary: Complete documentation for the Xanthan framework
+layout: default
+date: 2026-01-01
+summary: Documentation for your Xanthan site, matched to the code in this repository.
 ---
 
-# Xanthan Documentation
+{::nomarkdown}<div class="docs-index">{:/nomarkdown}
 
-This documentation matches the version of Xanthan code in your repository. For the latest features and updates, visit [xanthan-web.github.io/xanthan](https://xanthan-web.github.io/xanthan/).
+# Documentation
 
-Choose a section to explore:
+This documentation is bundled with your site and matches the version of Xanthan code you're running. For the latest updates, visit [xanthan-web.github.io/xanthan](https://xanthan-web.github.io/xanthan/).
 
-{% assign getting_started = site.pages | where_exp: "page", "page.path contains 'docs/getting-started'" | sort: "order" %}
-{% assign content_design = site.pages | where_exp: "page", "page.path contains 'docs/content-design'" | sort: "order" %}
-{% assign navigation = site.pages | where_exp: "page", "page.path contains 'docs/navigation'" | sort: "order" %}
-{% assign scrollstories = site.pages | where_exp: "page", "page.path contains 'docs/scrollstories'" | sort: "order" %}
+---
 
 ## Getting Started
 
-{% include nav/card-toc.html rows=getting_started %}
+From zero to a live site in 15 minutes. Choose a template, create your repository, make your first edit.
 
----
-
-## Content & Design
-
-{% include nav/card-toc.html rows=content_design %}
-
----
-
-## Navigation
-
-{% include nav/card-toc.html rows=navigation %}
+{% assign gs = site.pages | where_exp: "pg", "pg.path contains 'docs/getting-started/'" | sort: "title" %}
+{% for pg in gs %}{% unless pg.path contains 'index' %}
+- [{{ pg.title }}]({{ pg.url | prepend: site.baseurl }})
+{% endunless %}{% endfor %}
 
 ---
 
 ## ScrollStories
 
-{% include nav/card-toc.html rows=scrollstories %}
+Xanthan's way to build familiar StoryMaps-style narratives, from files you can edit by hand and ask AI to help revise.
+
+{% assign ss = site.pages | where_exp: "pg", "pg.path contains 'docs/scrollstories/'" | sort: "title" %}
+{% for pg in ss %}
+- [{{ pg.title }}]({{ pg.url | prepend: site.baseurl }})
+{% endfor %}
 
 ---
 
-## Additional Resources
+## Reference
 
-- [Main Xanthan Site](https://xanthan-web.github.io/xanthan/) - Latest documentation and updates
-- [FAQs](/faqs) - Common questions and answers
-- [About Xanthan](/about) - Philosophy and approach
+Look things up when you need them. Typography, images, colors, navigation, front matter, components, and troubleshooting.
+
+{% assign ref = site.pages | where_exp: "pg", "pg.path contains 'docs/reference/'" | sort: "title" %}
+{% for pg in ref %}{% unless pg.path contains 'index' %}
+- [{{ pg.title }}]({{ pg.url | prepend: site.baseurl }})
+{% endunless %}{% endfor %}
 
 ---
+
+## Using AI
+
+Use AI inside a structure that keeps your site understandable, editable, and teachable.
+
+{% assign ai = site.pages | where_exp: "pg", "pg.path contains 'docs/using-ai/'" | sort: "title" %}
+{% for pg in ai %}{% unless pg.path contains 'index' %}
+- [{{ pg.title }}]({{ pg.url | prepend: site.baseurl }})
+{% endunless %}{% endfor %}
+
+---
+
+{::nomarkdown}</div>{:/nomarkdown}
 
 {: .text-muted}
-**Note:** You can safely delete this `/docs/` folder whenever you want. However, you might keep it for reference and remove the link from your top-nav.
+You can remove the `/docs` link from your navigation whenever you like---the documentation will still be there if you need it.
