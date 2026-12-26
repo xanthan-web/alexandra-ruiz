@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Using Tags
-summary: How to use the tagging system in Xanthan
+summary: Label pages by subject, and give readers one page that filters by those labels.
 date: 2026-01-29
 ---
 
@@ -9,7 +9,9 @@ date: 2026-01-29
 
 # Using Tags in Xanthan
 
-Xanthan includes a built-in tagging system that makes it easy to organize and filter content across your site. The system is designed to be simple, requiring only YAML frontmatter tags on your pages and a single tags page. This page describes how tagging works, and you can see it work on our [sample tag page](/tags).
+Tags let you label pages by subject, and let readers filter your site by those labels. The built-in system needs two things: tags in the YAML frontmatter of your pages, and a single tags page to gather them. Your site comes with both: the sample ScrollStories are tagged, and you can see the result on your own [tags page]({{ site.baseurl }}/tags/).
+
+The tags page is a file named `tags.md` at the top level of your site, and every starter includes it. If your site has no `tags.md` (starters made before the end of 2026 did not), copy [tags.md](https://github.com/xanthan-web/xanthan-web.github.io/blob/main/tags.md) from the Xanthan repository into the same place in yours.
 
 
 ## How It Works
@@ -29,7 +31,7 @@ tags:
 ---
 ```
 
-Tags are case-insensitive and can contain spaces. Keep them simple and consistent for best results.
+Tags are case-insensitive and can contain spaces. Keep them simple and consistent.
 
 
 ### The Tags Page
@@ -42,19 +44,17 @@ layout: base
 title: Tags
 summary: Browse by tags
 permalink: /tags/
-tag-folders: scrollstories
 ---
 ```
 
-The `tag-folders` parameter tells the page which folder(s) to collect tags from. You can specify a single folder or multiple comma-separated folders.
+As it comes, the page gathers every page on your site that has tags, wherever the page is kept. There is nothing to set. To limit it to particular folders, add a `tag-folders` line (see [Change the Source Folder](#change-the-source-folder) below).
 
 The page automatically:
 
-1. **Collects all tags** from pages in the specified folder(s)
+1. **Collects all tags** from your tagged pages
 2. **Displays them as clickable badges** at the top of the page
-3. **Shows cards for all pages**, with tags visible on each card
+3. **Shows a card for each of those pages**, with its tags visible on the card
 4. **Filters by URL parameter** like `?tag=music` to show only matching pages
-5. **Updates the display** dynamically without page reload
 
 ### URL-Based Filtering
 
@@ -69,7 +69,7 @@ Users can click tag badges on the tags page, or you can link directly to filtere
 
 ### Change the Source Folder
 
-By default, the tags page looks for pages in `/scrollstories/`. To change this, edit the `tag-folders` parameter in the frontmatter of [tags.md](/tags):
+By default, the tags page gathers every tagged page on your site. To limit it to one folder or a few, add a `tag-folders` line to the frontmatter of `tags.md`. With `tag-folders` set, the page shows every page in those folders, tagged or not:
 
 **Single folder:**
 ```yaml
@@ -81,7 +81,7 @@ tag-folders: scrollstories
 ---
 ```
 
-Change `scrollstories` to your preferred folder, like `essays` or `projects`.
+Change `scrollstories` to the folder you want, like `essays` or `projects`.
 
 **Multiple folders:**
 ```yaml
@@ -121,7 +121,7 @@ tag-folders: scrollstories, essays, projects
 
 ### Styling Tags
 
-Tag styles are defined in [assets/css/cards.css](/assets/css/cards.css):
+Tag styles are defined in `assets/css/tags.css`:
 
 - `.tag-pill` - Small tags shown on cards
 - `.tag-badge` - Large clickable filter tags
@@ -164,10 +164,12 @@ Display tag pills anywhere on your site:
 
 **Clickable tag (links to filtered view):**
 ```html
-<a href="/tags/?tag=music" class="tag-pill">music</a>
+{% raw %}<a href="{{ site.baseurl }}/tags/?tag=music" class="tag-pill">music</a>{% endraw %}
 ```
 
-<a href="/tags/?tag=music" class="tag-pill">music</a>
+<a href="{{ site.baseurl }}/tags/?tag=music" class="tag-pill">music</a>
+
+The `{% raw %}{{ site.baseurl }}{% endraw %}` at the front keeps the link working when your site's address includes the repository name.
 
 Use clickable tags to help readers discover related content. Replace `music` with any tag from your site.
 
@@ -190,7 +192,7 @@ Use clickable tags to help readers discover related content. Replace `music` wit
 
 ### Shared vs. Unique Tags
 - Use shared tags across multiple pages for filtering to be useful
-- If only one page has a tag, consider whether it's needed
+- A tag that only one page has filters nothing; consider whether it's needed
 - Review tag usage periodically and consolidate similar tags
 
 
@@ -220,7 +222,7 @@ Add tag filters to your main navigation by editing `_data/nav-top.yml`:
 - Ensure pages have `tags:` in frontmatter (not `tag:`)
 
 **Filtering doesn't work**
-- JavaScript must be enabled (built into [tags.md](/tags))
+- JavaScript must be enabled (the filter is a short script inside `tags.md`)
 - Check browser console for errors
 - Verify tag names match exactly (though matching is case-insensitive)
 

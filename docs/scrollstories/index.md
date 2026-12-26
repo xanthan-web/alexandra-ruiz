@@ -1,87 +1,146 @@
 ---
-title: StoryMaps-Style Pages with ScrollStories
+title: Visual Storytelling with ScrollStories
 layout: default
-date: 2019-10-05
-summary: A visual narrative where text, images, maps, and media unfold as the reader scrolls — and it is still just a page in your site.
+date: 2026-10-14
+summary: Give images, maps, and words room to make an argument together, in a story whose materials you can keep and reshape.
+examples:
+  - title: "Where the Name Comes From: Amaranth"
+    link: "https://amaranth.unm.edu/about/name-origins/"
+    thumbnail: "/assets/images/site/scrollstory-amaranth.jpg"
+    alt-text: "Amaranth's naming story opens with a large red title over a botanical illustration."
+    summary: "Botanical illustrations, literary history, and food connect a plant's changing meanings to the work of a humanities studio. Read it as a finished essay, and notice where a change of view makes you pause or ties one source to another."
+    position: 1
+  - title: "Forest: explore the possibilities"
+    link: "/scrollstories/forest/"
+    thumbnail: "/assets/images/site/scrollstory-forest.jpg"
+    alt-text: "Forest's opening, with a large title and subtitle over a photograph of misty woodland."
+    summary: "Images hold still, change, and give way to other views. Text moves beside images, and a comparison slider lets the reader inspect differences. Forest brings the toolkit together in one essay; borrow a moment that suits your argument. There is no obligation to use the whole forest."
+    position: 2
+  - title: "Trail: a story map"
+    link: "/scrollstories/trail/"
+    thumbnail: "/assets/images/site/scrollstory-trail.jpg"
+    alt-text: "Trail's historic map with a highlighted route beside the passage Armijo’s crossing, 1829."
+    summary: "Follow a mule route from Santa Fe to Los Angeles across an 1854 survey map. Places and paths come into focus as the argument develops. The route and the historic map tell different stories about the same country; their relationship becomes part of the interpretation."
+    position: 3
 ---
 
-{% include nav/scrollspy-toc.html %}
+# Visual Storytelling with ScrollStories
 
-# StoryMaps-Style Pages with ScrollStories
-
-{% capture scrollstories_intro %}
 {: .lede}
-If you know StoryMaps, this is the Xanthan version of that idea: a visual narrative where text, images, maps, and media unfold as the reader scrolls. The difference is that a ScrollStory is just a page in your site, written in text files and not tied to a propritetary backend.
-{% endcapture %}
+A photograph establishes a place. A change of view can turn an argument. A ScrollStory lets words, images, and maps unfold together as the reader moves down the page.
 
-{% include images/figure-wrap.html
-	image-path="/assets/images/gallery/forest-scroll.gif"
-	image-position="right"
-	image-width="44%"
-	alt-text="Animated example of a ScrollStory with background transitions and overlaid text panels"
-	text=scrollstories_intro
+You decide what stays in view, what changes, and when. The reader sets the pace.
+{% assign forest = site.pages | where: 'path', 'scrollstories/forest/index.md' | first %}
+{% assign forest_opening = forest.demo-scenes | slice: 0, 1 %}
+{% include scrollstory/sequence.html
+  scenes=forest_opening
+  heading="Let the words move"
+  intro="Hold a photograph while its passage crosses the screen. Once the words clear the top, the image moves away."
+  id="forest-scroll"
+  show-source=true
 %}
 
-That matters because you are not choosing between a regular website and an immersive narrative platform. In Xanthan, a ScrollStory is one kind of page you can add to a portfolio, a class project, a public humanities site, or a site devoted entirely to one scrolling essay.
+{% assign forest_changes = forest.demo-scenes | slice: 1, 2 %}
+{% include scrollstory/sequence.html
+  scenes=forest_changes
+  heading="Change the view"
+  intro="Hold the frame while the view changes. The second photograph fades in as the first text box reaches the top."
+  id="forest-fade"
+  transition="fade"
+  show-source=true
+%}
 
-The familiar StoryMaps shape is useful: readers understand that they are moving through an argument by moving through space. Xanthan keeps that familiarity, but makes the materials editable, portable, and open to AI assistance.
+{% include maps/story-map.html
+  map-id="trail-intro"
+  heading="Follow a journey"
+  intro="Let the map follow the narrative. These two stops use the map from the Old Spanish Trail essay."
+  overlay-image="/assets/images/maps/whipple-1854.webp"
+  overlay-bounds="32.45416, -119.73999, 37.10777, -106.34216"
+  overlay-alt="Whipple's 1854 survey map, with the routes of the Old Spanish Trail drawn across it"
+  overlay-opacity="0.92"
+  geojson="/assets/data/old-spanish-trail.geojson"
+  basemap="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+  basemap-attribution="&copy; OpenStreetMap contributors"
+  attribution="Trail data: National Park Service. Historic map: Whipple survey, 1854."
+  center="35.9, -111.5"
+  zoom=7
+  interactive=false
+%}
+
+{% include maps/story-map-panel.html map-id="trail-intro" center="35.9, -111.5" zoom=7 highlight="Armijo Route" panel-align="left" %}
+### Let the map carry the journey
+
+A journey has distance as well as events. As you scroll, the map moves from one stretch of the trail to another, keeping the words near the place they describe. The route gives the narrative a shape a paragraph alone cannot show.
+{% include maps/story-map-panel-end.html %}
+
+{% capture mojave_passage %}
+### Bring the next place into view
+
+The view shifts across the Mojave while the passage continues. A change of scale lets you move from the whole journey to one crossing or settlement. Choose the view that makes your point clearer, and give your reader time to look before moving on.
+{% endcapture %}
+{% include maps/story-map-panel.html map-id="trail-intro" center="35.3, -116.0" zoom=8 highlight="Mojave Road" panel-align="left" %}
+{{ mojave_passage }}
+{% include maps/story-map-panel-end.html %}
+{% include maps/story-map-end.html %}
+
+{% capture map_passage_source %}{% raw %}{% include maps/story-map-panel.html
+  map-id="trail-intro"
+  center="35.3, -116.0"
+  zoom=8
+  highlight="Mojave Road"
+  panel-align="left"
+%}{% endraw %}
+{{ mojave_passage }}
+{% raw %}{% include maps/story-map-panel-end.html %}{% endraw %}{% endcapture %}
+{% include layout/source-example.html
+  source=map_passage_source
+  intro="This is one passage from the map above. Its place and scale tell the map where to move. The map image and route are set once, before the passages."
+%}
+
+Open **See how this is made** beneath an example to inspect the words and instructions behind it. Borrow an arrangement, then replace its images and passages with your own.
 
 ---
 
-## How this fits into Xanthan
+## Let the reader linger
 
-Every Xanthan template can publish ScrollStories. The ScrollStory template simply starts with that form at the center of the site.
+Use the form where looking closely matters: a painting, an archive, a field report, or a changing landscape. Ask what the reader should see while reading each passage. Keep movement that helps the argument, and let a still image linger when it needs time.
 
-- Choose the **Portfolio** template if the story is one part of a broader professional or project site.
-- Choose the **Class Project** template if many people are contributing pages or ScrollStories to a shared collection.
-- Choose the **ScrollStory** template if the scrolling narrative is the main event.
-
-You can always add a ScrollStory later. Ask an AI assistant to create a new ScrollStory page in your existing site, describe the sections you want, and then edit the text, images, and pacing by hand.
+A ScrollStory can also stay simple, with generous images, captions, and footnotes.
 
 ---
 
-## How ScrollStories work
+## Keep the work in your hands
 
-ScrollStories use components that respond to scrolling, creating a more cinematic reading experience than a standard page. The core techniques are [background images with scrolling text overlays](bg-scrollbox), [backgrounds that switch as you scroll](bg-switch), and [side-scrolling text panels](side-scroll) that move horizontally while an image stays fixed.
+If you know Esri's ArcGIS StoryMaps, the reading experience will feel familiar. In Xanthan, the story is part of a website whose files you control. Keep your writing, images, and design together; download the project, revise it, or move it to another host. Nothing about the framework needs a subscription.
 
-You do not need to use every effect. Most strong ScrollStories combine ordinary Markdown writing with a few visual moments where the reader needs to slow down, compare evidence, or feel a change in scale.
+You can publish on GitHub Pages, a university server, or another host. A future collaborator can open the same materials, understand how the story was assembled, and reuse a section in another project.
 
----
+That independence matters after a course, grant, or institutional account ends. An AI assistant can help arrange the materials; you remain the author and editor. Embedded maps and media still depend on their outside services.
 
-## Examples to copy or study
-
-Start with an example that is close to the amount of visual complexity you actually need. Open it, read the source file, then duplicate it and replace the sample material with your own.
-
-### [Seedling]({{ site.baseurl }}/scrollstories/seedling)
-
-The simplest ScrollStory. It uses section headings, body text, images with captions, pull quotes, and footnotes. This is the best first model if you want a clean scrolling essay without many moving parts.
-
-### [Forest]({{ site.baseurl }}/scrollstories/forest)
-
-A fuller demonstration of the ScrollStory system: background switching, side-scrolling text panels, and complex multi-section layouts. Use this when you want to see what the framework can do, then remove anything that distracts from your argument.
+The file names and reusable pieces give you and an assistant a shared vocabulary. Ask it to hold a photograph beside a passage or give a section more breathing room, then judge the result as an editor.
 
 ---
 
-## Technique suggestions
+## Explore three examples
 
-Motion should help the argument, not compete with it. A few restrained techniques usually work better than constant visual change.
+Read these first as a visitor, then borrow an arrangement that serves your story.
 
-- **Use one dominant visual rhythm** per section, such as one large background image with one text panel.
-- **Alternate intensity** by following a high-motion section with quieter text or a static image.
-- **Keep transitions meaningful** by changing backgrounds at argumentative pivots, not just for decoration.
-- **Use white space deliberately** before major headings or changes in evidence.
-- **Limit novelty effects** so the style feels intentional rather than restless.
+{% include cards/card-stack.html cards=page.examples show-tags=false card-class="h-card--inset" %}
 
 ---
 
-## Getting started
+## Follow an argument
 
-If you already have a Xanthan site, start where you are. Create a new Markdown page, give it the `scrollstory` layout if the page needs the full scrolling treatment, and copy one pattern from the examples or technique pages.
+### [A Cultural History of Arkham Asylum](https://hadas496.github.io/comics-and-Reaganomics-/)
 
-A plain-language AI prompt is often enough:
+Hadas Segal puts Batman comics, personal memory, and the history of psychiatric institutions into conversation. Image comparisons and close readings make the visual sources part of the interpretation.
 
-> *"Create a StoryMaps-style ScrollStory page in this site about [topic]. Use four sections, each with a background image, a short text panel, and a quieter Markdown section between the visual moments. Use placeholder image paths for now and explain where I should replace them."*
+---
 
-If you do not have a site yet, [choose a template](../getting-started/templates). Pick the ScrollStory template when the whole site is organized around one immersive narrative. Pick another template when the ScrollStory is one piece of a larger site.
+## One story within a larger site
 
-If something is not working, see [Troubleshooting](../reference/troubleshooting).
+A visual essay can sit beside research and teaching in a **Portfolio**, join a class **Essay Collection**, or connect objects in an **Object Collection**. The **ScrollStory** starter puts one narrative at the site's center. Every starter supports the same storytelling tools.
+
+The story shares your site's navigation and design. Connect it to sources, related essays, a collection, or an account of how the research was done. Readers can follow the argument and then explore the work around it.
+
+[Start your own story]({{ site.baseurl }}/docs/scrollstories/start-your-story) with a few images and one passage of writing. You can build the rest from there.

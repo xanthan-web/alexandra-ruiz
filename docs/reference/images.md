@@ -8,15 +8,15 @@ date: 2026-02-14
 
 # Images & Media
 
-An image is never just decoration. It establishes credibility, creates a sense of place, shows something that words can't, or gives a reader a moment to breathe between ideas. How you place an image shapes how it functions---whether it commands the full page, sits beside an argument, or anchors a section.
+An image does work on a page. It can establish credibility, give a sense of place, show something words can't, or give a reader a moment to breathe between ideas. Where you put it decides which of those it does: an image that fills the page is making a different point from one that sits beside an argument.
 
-Xanthan gives you a small set of placement tools, each suited to a different editorial intention. That's deliberate: rather than infinite options that require infinite decisions, you have a few choices that each do something well. Knowing what each one does is how you choose intentionally.
+Xanthan gives you a small set of ways to place one, each suited to a different editorial purpose. The set is small on purpose, because a few choices that each do one thing well leave you fewer decisions to make. Once you know what each one does, choosing is quick.
 
 ---
 
 ## Stand-alone images
 
-Use the `figure.html` include to place a single image in your content. It's always centered and sits on its own---it gets its own visual moment, and whatever follows starts cleanly below it. You decide how big it is with `image-width`.
+Use the `figure.html` include to place a single image in your content. It is always centered and sits on its own, and whatever follows starts below it. You decide how big it is with `image-width`.
 
 ```
 {% raw %}{% include images/figure.html
@@ -50,7 +50,7 @@ Use the `figure.html` include to place a single image in your content. It's alwa
   image-path="/assets/images/backgrounds/hike-1.jpg"
 %}
 
-When you want an image *beside* text rather than above or below it, use `figure-wrap.html`---the recommended tool for pairing an image with text. See [Image alongside text](#image-alongside-text) below; that's also how you offset an image to one side of the page.
+When you want an image *beside* text rather than above or below it, use `figure-wrap.html`, the recommended tool for pairing an image with text. [Image alongside text](#image-alongside-text) below shows how, and it is also the way to set an image to one side of the page.
 
 ### Parameters
 
@@ -65,7 +65,7 @@ When you want an image *beside* text rather than above or below it, use `figure-
 
 ## Image alongside text
 
-Sometimes an image and a passage of text belong together as equals---neither subordinate to the other, both necessary to the point. Use `figure-wrap.html` to place them side by side as an explicit two-column pair.
+Sometimes an image and a passage of text belong together, each needing the other to make the point. Use `figure-wrap.html` to place them side by side as a two-column pair.
 
 ```
 {% raw %}{% include images/figure-wrap.html
@@ -87,7 +87,7 @@ Sometimes an image and a passage of text belong together as equals---neither sub
   text="The text you put here sits beside the image, not below it. Good for introductory paragraphs, a key argument tied to a specific image, or whenever the visual and the words need to be read together. Content that follows the include starts at full width below both columns."
 %}
 
-The design forces a useful editorial question: *which* text belongs paired with this image? That's a decision worth making deliberately.
+Because the text goes inside the include, you have to decide *which* text belongs with this image. That decision is usually worth a moment.
 
 ### Image on the left
 
@@ -101,7 +101,7 @@ With `image-position` omitted (or set to `left`), the image sits on the left:
 
 ### Long text stays in its column
 
-When the text is longer than the image is tall, it continues in the text column---it does not flow underneath the image. Whatever comes after the include starts at full width below both columns.
+When the text is longer than the image is tall, it continues in the text column and does not flow underneath the image. Whatever comes after the include starts at full width below both columns.
 
 {% include images/figure-wrap.html
   image-path="/assets/images/backgrounds/hike-1.jpg"
@@ -125,7 +125,7 @@ This is content after the figure-wrap. It starts at full width below both column
 
 On small screens, the layout collapses to a single column with the image on top.
 
-Both image includes share `image-width`, so sizing works the same way whether an image stands alone or sits beside text. `image-position` is unique to `figure-wrap`---a standalone `figure.html` image is always centered, so there's no side to choose.
+Both image includes share `image-width`, so sizing works the same way whether an image stands alone or sits beside text. `image-position` belongs to `figure-wrap` alone: a standalone `figure.html` image is always centered, so there is no side to choose.
 
 ---
 
@@ -134,7 +134,7 @@ Both image includes share `image-width`, so sizing works the same way whether an
 {% include typography/alert.html
   class="info"
   title="Why Alt-Text Matters"
-  text="**Alt-text** (alternative text) is a written description of an image that screen readers read aloud for visually impaired users. Including alt-text makes your site accessible to everyone.
+  text="**Alt-text** (alternative text) is a written description of an image that screen readers read aloud for visually impaired users. With it, those readers get the image too.
 
 - Describe the image content and context, not just what you see
 - Focus on what's relevant to your narrative or argument
@@ -143,14 +143,14 @@ Both image includes share `image-width`, so sizing works the same way whether an
 
 If you don't include an `alt-text` parameter, the caption will be used as the alt-text, which is better than nothing but not always ideal.
 
-**Pro tip:** Alt-text and captions serve different purposes. Captions can be more interpretive or contextual ('This transformation took only six months'), while alt-text should be descriptive ('Two photos side by side showing a vacant lot and then a completed brick building')."
+Alt-text and captions do different jobs. A caption can interpret or add context ('This transformation took only six months'), while alt-text should describe ('Two photos side by side showing a vacant lot and then a completed brick building')."
 %}
 
 ---
 
 ## Jumbotron images
 
-A jumbotron breaks out of the page's content column to fill the full browser width---the most cinematic option available. Use one as a visual break between sections, or add a text overlay. The gradient fade is applied automatically so text reads cleanly against the image.
+A jumbotron breaks out of the page's content column to fill the full width of the browser window. Use one as a visual break between sections, or put text over it. A gradient fade is applied automatically so the text stays readable against the image.
 
 ```
 {% raw %}{% include images/jumbotron.html
@@ -174,7 +174,7 @@ A jumbotron breaks out of the page's content column to fill the full browser wid
 
 ### No text or fade
 
-If you omit `text` and `title`, the gradient is skipped and the jumbotron renders as a clean full-width visual break---useful as section dividers on long pages.
+If you omit `text` and `title`, the gradient is skipped and the jumbotron is a plain full-width image, which makes a good divider between sections on a long page.
 
 {% include images/jumbotron.html
   image-path="/assets/images/backgrounds/pano-1.jpg"
@@ -273,26 +273,26 @@ header-position: center
 | `header-height` | `40vh` | Height of the header (e.g. `50vh`, `300px`) |
 | `header-position` | (browser default) | Which part of the image to show (`center`, `top`, `200px`, `50% 80%`) |
 
-`header-position` is particularly useful when you have a large image but only a specific part---the sky, the bottom half---is what you want visible in the header crop.
+`header-position` helps when you have a large image and want only one part of it, the sky or the bottom half, to show in the header crop.
 
 ---
 
 ## Before/after slider (Juxtapose)
 
-Compare two images with a draggable slider---ideal for historic vs. contemporary photos, before/after transformations, or any visual comparison where the reader should be able to move between the two states themselves.
+Compare two images with a slider the reader drags. It suits historic and contemporary photos of the same place, before-and-after pairs, or any comparison where readers should be able to move between the two states themselves.
 
 ```
 {% raw %}{% include images/juxtapose.html
-  image1="/scrollstories/forest/images/mvh-tv-room.jpg"
-  image2="/scrollstories/forest/images/mvh-hist-common-room.jpg"
-  caption="The TV room becomes the History Department Common Room."
+  image1="/scrollstories/forest/images/misty-forest.jpg"
+  image2="/scrollstories/forest/images/forest-floor-light.jpg"
+  caption="A clearing at dusk on one side, a valley in mist on the other."
 %}{% endraw %}
 ```
 
 {% include images/juxtapose.html
-image1="/scrollstories/forest/images/mvh-tv-room.jpg"
-image2="/scrollstories/forest/images/mvh-hist-common-room.jpg"
-caption="From the TV room to the Chair room (actually, the History Department Common Room). With a less good view of the mountains."
+image1="/scrollstories/forest/images/misty-forest.jpg"
+image2="/scrollstories/forest/images/forest-floor-light.jpg"
+caption="A clearing at dusk on one side, a valley in mist on the other. Drag the handle to compare them."
 %}
 
 | Parameter | What it does |
@@ -312,9 +312,9 @@ Display a series of images as a slideshow. Define three lists (images, headers, 
 
 ```
 {% raw %}{% assign images =
-"/scrollstories/forest/images/mvh-construction.jpg,
-/scrollstories/forest/images/mvh-room-cost.jpg,
-/scrollstories/forest/images/mvh-tv-room.jpg" | split: ','
+"/scrollstories/forest/images/autumn-forest.jpg,
+/scrollstories/forest/images/mountain-stream.jpg,
+/scrollstories/forest/images/tree-canopy-up.jpg" | split: ','
 %}
 
 {% assign headers =
@@ -339,9 +339,9 @@ This image has a caption, but no title|
 
 {%
 assign images =
-"/scrollstories/forest/images/mvh-construction.jpg,
-/scrollstories/forest/images/mvh-room-cost.jpg,
-/scrollstories/forest/images/mvh-tv-room.jpg" | split: ','
+"/scrollstories/forest/images/autumn-forest.jpg,
+/scrollstories/forest/images/mountain-stream.jpg,
+/scrollstories/forest/images/tree-canopy-up.jpg" | split: ','
 %}
 
 {%
@@ -378,9 +378,9 @@ captions = captions
 
 ## ScrollStory images
 
-For more cinematic image effects, ScrollStories offer techniques where images stay fixed while text scrolls over them, backgrounds switch as the reader advances, and panels slide horizontally alongside fixed visuals. These go beyond standard image placement into full narrative design.
+ScrollStories do more with images. An image can stay fixed while text scrolls over it, a background can switch as the reader advances, and panels can slide sideways beside a fixed picture.
 
-See the [ScrollStories overview](../scrollstories/) to learn what's available, or jump directly to [Peekaboo images](../scrollstories/peekaboo) for a parallax-style reveal effect that works on any page.
+The [ScrollStories overview](../scrollstories/) shows what's available, and [Peekaboo images](../scrollstories/peekaboo) covers a parallax-style reveal that works on any page.
 
 ---
 
@@ -400,7 +400,7 @@ for you:
 
 | Setting | What it means |
 |---------|---------------|
-| **Folder** | Which folder to work through. `assets/images` covers your site's shared images; an essay's own folder works too, like `essays/my-essay/images` |
+| **Folder** | Which folder to work through. `assets/images` covers your site's shared images; an essay's own folder works too, like `essays/my-essay/images`, and `.` does the whole site |
 | **Longest edge** | The biggest either side is allowed to be. `1600` suits a full-width image; use `2400` for something meant to be looked at closely |
 | **Quality** | JPEG quality out of 100. `85` is a good default. Below about `70` you start to see it |
 | **Actually change the files** | Leave this **unticked** the first time |
@@ -416,14 +416,14 @@ rebuilds a minute or two later. Your originals are still in the repository's
 history if you ever want them back.
 
 **It also converts PNGs to JPGs** where that saves a lot and the image has no
-transparency — photographs saved as PNG are often several times larger than they
-need to be. When it does, it updates the references in your pages to match, so
-nothing breaks.
+transparency; photographs saved as PNG are often several times larger than they
+need to be. When it does, it updates the references in your pages, data files
+and stylesheets to match, so nothing breaks.
 
 {% include typography/alert.html
 class="info"
 title="Already-optimized images are left alone"
-text="The job skips anything that is already small enough, so running it twice does no harm and running it after adding a few new photographs only touches the new ones."
+text="The job skips anything that is already small enough, and keeps any original that re-compressing would barely shrink, so running it twice does no harm and running it after adding a few new photographs only touches the new ones."
 %}
 
 If you do work at a command line, the same thing runs locally:
@@ -434,21 +434,6 @@ bash scripts/optimize-images.sh --preview --recursive --base-dir assets/images
 
 Drop `--preview` to apply it. `bash scripts/optimize-images.sh --help` lists the
 rest of the options.
-
----
-
-## Troubleshooting
-
-{% include typography/alert.html
-  class="warning"
-  title="Image paths: the most common source of problems"
-  text="Paths can be **relative** or **absolute**, and mixing them up is the number one reason images don't appear.
-
-- **Absolute path** (starts with `/`): `/assets/images/photo.jpg` --- works from any page on your site, because it starts from the site root. **This is the safer choice.**
-- **Relative path** (no leading `/`): `images/photo.jpg` --- relative to the current page's location. A path that works on `essays/my-essay.md` won't work on `index.md` if the image isn't in the right place relative to that page.
-
-**When in doubt, use absolute paths.** They always resolve the same way regardless of which page you're on. And remember: paths are case-sensitive. `Photo.jpg` is not the same as `photo.jpg`."
-%}
 
 ---
 
@@ -472,6 +457,20 @@ To embed a sound file with a simple playback interface, use the `audio.html` inc
 
 For YouTube, Vimeo, SketchFab, and similar services, copy the embed code the service gives you and paste it directly into your page. It will render as-is.
 
+---
+
+## Troubleshooting
+
+{% include typography/alert.html
+  class="warning"
+  title="Image paths: the most common source of problems"
+  text="Paths can be **relative** or **absolute**, and mixing them up is the number one reason images don't appear.
+
+- **Absolute path** (starts with `/`): `/assets/images/photo.jpg` --- works from any page on your site, because it starts from the site root. **This is the safer choice.**
+- **Relative path** (no leading `/`): `images/photo.jpg` --- relative to the current page's location. A path that works on `essays/my-essay.md` won't work on `index.md` if the image isn't in the right place relative to that page.
+
+**When in doubt, use absolute paths.** They always resolve the same way regardless of which page you're on. And remember: paths are case-sensitive. `Photo.jpg` is not the same as `photo.jpg`."
+%}
 
 **Image doesn't appear:**
 - Check that the file path and filename match exactly (paths are case-sensitive)
