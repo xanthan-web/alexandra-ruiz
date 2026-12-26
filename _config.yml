@@ -1,2 +1,40 @@
-title: Alexandra Ruiz Portfolio
-baseurl: /alexandra-ruiz
+title: Alexandra Ruiz
+author: Alexandra Ruiz
+description: Alexandra Ruiz is a historian of the Southwest borderlands who draws old roads back onto the maps that left them out.
+baseurl: "/alexandra-ruiz"
+
+search: true    # set to false to disable site search
+
+# ----------------------------------------------------------------------------
+# Files kept out of the published site.
+#
+# docs/, scrollstories/ and tags.md arrive with Xanthan: its documentation and
+# its sample stories. They stay in the repository so the site can be brought up
+# to date, and stay out of the published site so that a search here finds
+# Alexandra's pages and nothing else.
+#
+# The rest are guidance for AI assistants and Jekyll's own defaults, which this
+# list replaces.
+# ----------------------------------------------------------------------------
+exclude:
+  - docs
+  - scrollstories
+  - tags.md
+  - XANTHAN_CHANGELOG.md
+  - assets/images/site/IMAGE-SOURCES.md
+  - README.md
+  - LICENSE
+  - docker-compose.yaml
+  - scripts
+  - AGENTS.md
+  - CLAUDE.md
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/

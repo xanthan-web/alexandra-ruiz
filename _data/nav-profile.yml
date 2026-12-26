@@ -2,13 +2,13 @@
 # The nav-profile sidebar layout reads this same file, so both stay in step.
 
 image_url: /assets/images/profile/headshot_ruiz.png
-alt_text: "Alexandra Ruiz"
+alt_text: "A pencil portrait of Alexandra Ruiz, smiling, in round glasses, holding a tablet"
 name: Alexandra Ruiz
-role: History PhD Candidate, University of New Mexico
+role: PhD candidate in History, University of New Mexico
 description: |
-  Digital humanist exploring public history and community engagement. I create
-  virtual museums, 3D reconstructions, and interactive projects to make the U.S.
-  Southwest's past more accessible and inclusive.
+  I study the roads that crossed the Southwest before the railroad, and the
+  government maps that left them out. My dissertation follows the Old Spanish
+  Trail from Santa Fe to Los Angeles.
   <br><small>*Portrait by Ottowagraphics.*</small>
 
 links:
