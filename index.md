@@ -15,6 +15,4 @@ date: 2026-12-26
 {% assign sections = site.pages | where: "homepage", true %}
 {% include cards/card-grid.html cards=sections %}
 
-Alexandra Ruiz is not a real person. This site is the worked example for Xanthan's Portfolio starter, and every page on it is a text file. [Start a site like this one](https://xanthan-web.github.io/docs/getting-started/templates).
-
 {% include layout/section-end.html %}

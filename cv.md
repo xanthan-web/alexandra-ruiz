@@ -8,7 +8,7 @@ alt-text: "An early painting of a scholar in a white robe, seated with an open b
 thumbnail-position: top
 ---
 
-# Alexandra Ruiz
+# Curriculum Vitae
 Email: aruiz@example.edu • [This website](https://xanthan-web.github.io/alexandra-ruiz/)
 
 ---
