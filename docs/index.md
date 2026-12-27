@@ -9,13 +9,13 @@ summary: Documentation for your Xanthan site, matched to the code in this reposi
 
 # Documentation
 
-This documentation is bundled with your site and matches the version of Xanthan code you're running. For the latest updates, visit [xanthan-web.github.io/xanthan](https://xanthan-web.github.io/xanthan/).
+This documentation is bundled with your site and matches the version of Xanthan code you're running. For the latest updates, visit [xanthan-web.github.io](https://xanthan-web.github.io/).
 
 ---
 
 ## Getting Started
 
-From zero to a live site in 15 minutes. Choose a template, create your repository, make your first edit.
+A live site in about fifteen minutes: choose a starter, create your repository, make your first edit.
 
 {% assign gs = site.pages | where_exp: "pg", "pg.path contains 'docs/getting-started/'" | sort: "title" %}
 {% for pg in gs %}{% unless pg.path contains 'index' %}
@@ -24,14 +24,28 @@ From zero to a live site in 15 minutes. Choose a template, create your repositor
 
 ---
 
-## ScrollStories
+{% assign class_pages = site.pages | where_exp: "pg", "pg.path contains 'docs/teaching/'" | sort: "path" %}
+{% if class_pages.size > 0 %}
+## Class Projects
 
-Xanthan's way to build familiar StoryMaps-style narratives, from files you can edit by hand and ask AI to help revise.
+One site, many contributors. What an instructor decides and sets up, and the steps students follow to add their work.
 
-{% assign ss = site.pages | where_exp: "pg", "pg.path contains 'docs/scrollstories/'" | sort: "title" %}
-{% for pg in ss %}
+{% for pg in class_pages %}
 - [{{ pg.title }}]({{ pg.url | prepend: site.baseurl }})
 {% endfor %}
+
+---
+{% endif %}
+
+## ScrollStories
+
+Give images, maps, and words room to make an argument together. Explore the form, then try a passage of your own.
+
+- [What ScrollStories Are]({{ site.baseurl }}/docs/scrollstories/)
+- [Start Your Own Story]({{ site.baseurl }}/docs/scrollstories/start-your-story)
+- [Seedling: A Simple Essay]({{ site.baseurl }}/scrollstories/seedling/)
+- [Forest: Explore the Possibilities]({{ site.baseurl }}/scrollstories/forest/)
+- [Trail: A Story Map]({{ site.baseurl }}/scrollstories/trail/)
 
 ---
 
@@ -44,11 +58,20 @@ Look things up when you need them. Typography, images, colors, navigation, front
 - [{{ pg.title }}]({{ pg.url | prepend: site.baseurl }})
 {% endunless %}{% endfor %}
 
+### ScrollStory technique guides
+
+Examples, code, and settings for particular effects. The [Component Library]({{ site.baseurl }}/docs/reference/component-library#scrollstory-components) connects these guides to the reusable pieces.
+
+- [Background Scroll Boxes]({{ site.baseurl }}/docs/scrollstories/bg-scrollbox)
+- [Background Switching]({{ site.baseurl }}/docs/scrollstories/bg-switch)
+- [Side-Scrolling Text]({{ site.baseurl }}/docs/scrollstories/side-scroll)
+- [Peekaboo Images]({{ site.baseurl }}/docs/scrollstories/peekaboo)
+
 ---
 
 ## Using AI
 
-Use AI inside a structure that keeps your site understandable, editable, and teachable.
+Work with an AI assistant, and still be able to read your own site afterwards.
 
 {% assign ai = site.pages | where_exp: "pg", "pg.path contains 'docs/using-ai/'" | sort: "title" %}
 {% for pg in ai %}{% unless pg.path contains 'index' %}

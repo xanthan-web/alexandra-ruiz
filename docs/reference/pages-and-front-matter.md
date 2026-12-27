@@ -8,13 +8,13 @@ date: 2026-02-14
 
 # Pages & Front Matter
 
-Every page on your site is a plain text file with an `.md` extension. The file has two parts: a **front matter** block at the top (metadata about the page) and the **content** below it (what people actually read). Understanding this structure gives you control over how every page looks, how it appears in navigation, and how it connects to the rest of your site.
+Every page on your site is a plain text file with an `.md` extension. The file has two parts: a **front matter** block at the top (settings for the page) and the **content** below it (what people read). The front matter is short, and it decides most of how the page looks, where it shows up in menus, and how the rest of the site refers to it.
 
 ---
 
 ## Adding a new page
 
-In GitHub's browser editor (press `.` on your repository page):
+In GitHub's browser editor (press `.` on your repository page, or change `github.com` to `github.dev` in the address bar):
 
 1. Right-click in the file tree and choose **"New File"**
 2. Name it ending in `.md` (e.g. `my-new-page.md`)
@@ -26,13 +26,13 @@ In GitHub's browser editor (press `.` on your repository page):
    ---
    ```
 4. Write your content below the front matter
-5. Commit and sync
+5. Commit and push
 
 The page is live at `/my-new-page` once GitHub rebuilds. To put it in a menu, see [Navigation](navigation).
 
 ## The front matter block
 
-Front matter is the section between two lines of triple dashes at the very top of a file. It uses YAML syntax---simple `key: value` pairs that tell Jekyll how to handle the page.
+Front matter is the section between two lines of triple dashes at the very top of a file. It is written in YAML, which here means one `key: value` pair to a line, and it tells Jekyll how to handle the page.
 
 ```yaml
 ---
@@ -92,6 +92,10 @@ Add a full-width header image to any page. The `header-tier` controls visual wei
 | `thumbnail` | `thumbnail: images/thumb.jpg` | Image used in navigation cards |
 | `tags` | `tags: [mapping, history]` | Categorizes pages; see [Tags](tags) |
 | `autoscroll` | `autoscroll: true` | Enables hands-free auto-scroll (press P to start/pause); ScrollStory pages only; off by default |
+| `redirect-to` | `redirect-to: /docs/scrollstories/` | Forwards an old page URL to another path on this site, including the site's base path |
+| `searchable` | `searchable: false` | Leaves an alias or other utility page out of site search |
+
+For a moved page, keep its old file with `redirect-to`, `searchable: false`, and a normal Markdown link to the destination as a fallback. Use a site-root path beginning with `/`; canonical and social URLs point to the destination too.
 
 ### Geographic fields
 
@@ -130,18 +134,18 @@ The `layout` field determines how the page renders. Xanthan includes several:
 
 | Layout | Use case |
 |--------|----------|
-| `xanthan` | Standard page with top navbar---the default for most pages |
+| `default` | Standard page with top navbar---what most pages use |
 | `scrollstory` | Full-screen scrolling narrative with background images |
 | `nav-left` | Page with a left sidebar listing pages in the same folder |
 | `nav-profile` | Page with a profile sidebar (image, bio, links) |
 
-Most pages use `xanthan`. The other layouts are documented in [Navigation](navigation) and [ScrollStories](../scrollstories/).
+Most pages use `default`. (`xanthan` is an older name for the same layout and still works.) The other layouts are documented in [Navigation](navigation) and [ScrollStories](../scrollstories/).
 
 ---
 
 ## Writing content with Markdown
 
-Below the front matter, you write content in Markdown---a lightweight syntax that's far simpler than HTML but produces the same results. A few essentials:
+Below the front matter, you write in Markdown: ordinary text with a few marks for formatting, far simpler than HTML and turned into HTML for you. The essentials:
 
 ```markdown
 # Heading 1
@@ -161,7 +165,7 @@ Regular paragraph text. **Bold** and *italic* work as you'd expect.
 > Blockquote for quoted material
 ```
 
-Markdown was designed to be readable even as raw text, which means you're never fighting with tags or angle brackets. If you're new to it, the [Markdown Tutorial](https://www.markdowntutorial.com/) takes about ten minutes. The [Markdown Cheat Sheet](https://www.markdownguide.org/cheat-sheet) is a useful reference to keep open while writing.
+Markdown was designed to be readable as it stands, so a page in progress looks like a typed manuscript and not like code. If you're new to it, the [Markdown Tutorial](https://www.markdowntutorial.com/) takes about ten minutes, and the [Markdown Cheat Sheet](https://www.markdownguide.org/cheat-sheet) is worth keeping open while you write.
 
 ---
 
@@ -177,7 +181,7 @@ Page filenames become URLs. A file at `projects/river-survey.md` becomes `yoursi
 
 ## Special content: includes
 
-Xanthan extends Markdown with "includes"---reusable components you can drop into any page for images, alerts, audio players, and more. They use a Liquid tag syntax:
+Xanthan adds "includes" to Markdown. These are ready-made components for images, alerts, audio players, and more, and you place one in a page with a short block in Liquid tag syntax:
 
 ```
 {% raw %}{% include images/figure.html

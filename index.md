@@ -1,12 +1,20 @@
 ---
 title: Alexandra Ruiz
 layout: base
-date: 2024-12-02
+date: 2026-12-26
 ---
 
-{% include layout/profile-intro.html %}
+{% include layout/profile-intro.html width="wide" %}
 
-I am a History PhD Candidate focusing on creating more engaging history through emerging technology. This site is built with [Xanthan](https://xanthan-web.github.io) using GitHub Pages, a free platform for web hosting that gives me full control over my content, files, and style.
+{% include layout/feature-block.html
+  collection="projects" slug="old-spanish-trail"
+  label="Current project" cta="Follow the trail" %}
 
-{% assign essays = site.pages | where: "homepage", true %}
-{% include cards/card-stack.html cards = essays %}
+{% include layout/section.html style="plain" width="wide" %}
+
+{% assign sections = site.pages | where: "homepage", true %}
+{% include cards/card-grid.html cards=sections %}
+
+Alexandra Ruiz is not a real person. This site is the worked example for Xanthan's Portfolio starter, and every page on it is a text file. [Start a site like this one](https://xanthan-web.github.io/docs/getting-started/templates).
+
+{% include layout/section-end.html %}

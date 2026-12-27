@@ -21,13 +21,13 @@ example_cards:
 
 # Navigation
 
-As a site grows beyond a handful of pages, navigation becomes an argument about what matters and how things relate. Xanthan provides several navigation systems---from a top menu bar to auto-generated card directories to interactive maps---and you can combine them freely. A class project might use a top navbar for site-wide structure, cards on a landing page, a left sidebar for browsing essays, and a map for geographic context.
+As a site grows beyond a handful of pages, navigation becomes an argument about what matters and how things relate. Xanthan has several ways to get around a site: a menu bar across the top, card directories that build themselves, sidebars, and interactive maps. They can be used together. A class project might use a top navbar for site-wide structure, cards on a landing page, a left sidebar for browsing essays, and a map for geographic context.
 
 ---
 
 ## Top navigation bar
 
-The horizontal menu at the top of every page is controlled by a single YAML file: `_data/nav-top.yml`. No HTML, no coding---just a structured list of titles and URLs.
+The horizontal menu at the top of every page is controlled by a single YAML file: `_data/nav-top.yml`. There is no HTML in it. It is a structured list of titles and URLs.
 
 ### Basic structure
 
@@ -88,22 +88,41 @@ Horizontal lines inside a dropdown help organize long menus:
       url: "/reference/working-locally"
 ```
 
+### Adding headings
+
+A heading labels a group of links inside a dropdown. It appears as a small line of capitals, and the links under it step in slightly so they read as its group. A heading is a label, not a link. The group ends at the next divider or the next heading.
+
+```yaml
+- title: "ScrollStories"
+  items:
+    - title: "What ScrollStories Are"
+      url: "/docs/scrollstories/"
+
+    - divider: true
+
+    - heading: "Demos"
+    - title: "Seedling: A Simple Essay"
+      url: "/scrollstories/seedling"
+    - title: "Trail: A Story Map"
+      url: "/scrollstories/trail"
+```
+
 ### Editing the menu in GitHub
 
 The top menu is controlled by one data file, `_data/nav-top.yml`.
 
-1. Press `.` on your repository page to open the browser editor
+1. Press `.` on your repository page (or change `github.com` to `github.dev` in the address bar) to open the browser editor
 2. Open `_data/nav-top.yml`
 3. Follow the pattern of the existing entries:
    ```yaml
    - title: "My New Page"
      url: "/my-new-page"
    ```
-4. Commit and sync
+4. Commit and push
 
 ### Common tasks
 
-**Add a link to an existing menu** --- just add another `- title:` / `url:` pair under `items:`, matching the indentation (4 spaces):
+**Add a link to an existing menu** --- add another `- title:` / `url:` pair under `items:`, matching the indentation (4 spaces):
 
 ```yaml
 - title: "Research"
@@ -127,7 +146,7 @@ The top menu is controlled by one data file, `_data/nav-top.yml`.
 
 **Remove a menu** --- delete the entire block, from `- title:` through all its `items:`.
 
-**Rename a menu** --- just change the `title:` text. The URL stays the same.
+**Rename a menu** --- change the `title:` text. The URL stays the same.
 
 ### URL guidelines
 
@@ -186,11 +205,11 @@ If your navigation disappears after an edit, paste your file into a [YAML valida
 
 ## Card-based navigation
 
-Cards turn a list of items into a visual directory---title, summary, optional image, and a link. There are three card layouts and two ways to supply the data.
+Cards turn a list of items into a visual directory. Each card has a title, a summary, a link, and an image if you want one. There are four layouts and two ways to supply the data.
 
 ### Defining cards in your front matter
 
-The most direct way to understand cards: write the data in your page's front matter and see exactly what each field becomes when rendered.
+The most direct way to understand cards is to write the data in your page's front matter and see what each field becomes on the page.
 
 ```yaml
 ---
@@ -222,7 +241,7 @@ In the page body, assign that list to a variable and pass it to a card include:
 {% assign example_cards = page.example_cards %}
 {% include cards/card-toc.html rows = example_cards %}
 
-This approach is well-suited for curated reading lists, external links, or any collection where you don't need a full page for each item. You control exactly what appears and in what order.
+This suits a curated reading list, a set of external links, or any collection where the items don't each need a page. You decide what appears and in what order.
 
 ---
 
@@ -240,7 +259,7 @@ If your items are actual pages on your site, you can gather them automatically f
 
 {% include cards/card-toc.html rows = card_pages %}
 
-Change `essays/` to whatever folder your pages live in. `where_exp` collects every page whose path contains that string. As you add or edit pages in the folder, the cards update automatically---no maintenance required.
+Change `essays/` to whatever folder your pages live in. `where_exp` collects every page whose path contains that string. As you add or edit pages in the folder, the cards update on their own.
 
 Each page controls its own card through its front matter:
 
@@ -257,7 +276,7 @@ tags:
 ---
 ```
 
-You don't configure the cards---you configure the pages.
+There is nothing to set on the cards themselves. Each one is made from its page.
 
 ---
 
@@ -323,7 +342,7 @@ These fields are read from each page or data item to populate the card:
 | `thumbnail` | Stack, Grid, Gallery Grid | Path to the card or gallery image. |
 | `position` | All | Sort order. Lower numbers appear first. |
 | `tags` | Stack, Grid | Tag pills at the bottom of the card. |
-| `alt-text` | Gallery Grid | Optional image alt text. If absent, the title is used. |
+| `alt-text` | Stack, Grid, Gallery Grid | Optional description of the image for screen readers. If absent, the title is used. |
 | `link` | All | Override URL. Useful for external links. If absent, uses `url`. |
 
 ---
@@ -343,7 +362,7 @@ These fields are read from each page or data item to populate the card:
 | `cards` | (required) | The list of page or data objects to display |
 | `show-tags` | `true` | Whether to show tag pills |
 | `tag-data` | `false` | Add `data-tags` attributes for JavaScript tag filtering |
-| `card-class` | — | Additional CSS class added to each card |
+| `card-class` | — | Additional CSS class added to each card. `h-card--inset` shows the whole image instead of cropping it to fill the card's left edge, which suits screenshots and diagrams |
 
 **`card-grid.html`** --- vertical image-top grid:
 
@@ -374,7 +393,7 @@ These fields are read from each page or data item to populate the card:
 
 The left sidebar provides persistent navigation for all pages in a folder, visible while reading any page in that section. Useful for course projects, documentation, or any collection where readers need to jump between related pages.
 
-**[See the left nav demo](../navigation/nav-left-demo)** to see this layout in action.
+**[The left nav demo](../navigation/nav-left-demo)** shows this layout on a working page.
 
 ### Setting it up
 
@@ -427,9 +446,9 @@ _includes/nav/nav-left.html     # Navigation component
 
 ## Profile sidebar
 
-The profile sidebar layout displays a personal card on the left---photo, name, bio, and links---with page content on the right.
+The profile sidebar layout puts a personal card on the left, with your photo, name, bio, and links, and the page content on the right.
 
-**[See the profile sidebar demo](../navigation/nav-profile-demo)** to see this layout in action.
+**[The profile sidebar demo](../navigation/nav-profile-demo)** shows this layout on a working page.
 
 ### Or the same material at the top of the page
 
@@ -597,21 +616,21 @@ This renders a trail like: Home > Research > Current Projects
 
 ## Mixing navigation types
 
-These systems are modular---use them together. A typical class project might combine:
+These systems work together. A typical class project might combine:
 
 - **Top nav** for site-wide structure (always visible)
 - **Left sidebar** on essay pages for quick navigation between student work
 - **Cards** on a landing page for a visual directory
 - **Map** to show geographic distribution of topics
 
-The top nav is site-wide (controlled by `nav-top.yml`). Everything else is page-level---add or remove it from individual pages as needed.
+The top nav is site-wide (controlled by `nav-top.yml`). Everything else is page-level, so you can add it to or remove it from individual pages as needed.
 
 ---
 
 ## Workshop mode
 
-Workshop mode is a presentation feature built for instructors and students who want to walk through a page's content one bullet point at a time. When active, list items are revealed incrementally using keyboard shortcuts---useful for class discussions where revealing everything at once kills the conversation.
+Workshop mode is a presentation feature built for instructors and students who want to walk through a page's content one bullet point at a time. When active, list items are revealed one at a time with keyboard shortcuts, which helps in a class discussion where revealing everything at once kills the conversation.
 
-Toggle it by pressing **W** or clicking the workshop checkbox in the top navigation bar. Once active, pressing the **right arrow** or **space bar** advances to the next bullet; **left arrow** steps back. The feature works on any page, no configuration required.
+Toggle it by pressing **W** or clicking the workshop checkbox in the top navigation bar. Once active, pressing the **right arrow** or **space bar** advances to the next bullet; **left arrow** steps back. The feature works on any page and needs no configuration.
 
 Workshop mode is not intended for end users of your site. It's a live-presentation convenience for the person running the session. The toggle does not appear in print or in exported PDFs.
